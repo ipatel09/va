@@ -1,0 +1,113 @@
+# HIK — Master Configuration
+# All settings are configurable here. No API keys required.
+
+app:
+  name: "HIK"
+  version: "1.0.0"
+  log_level: "INFO"           # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_dir: "logs"
+  log_max_bytes: 5242880      # 5 MB per log file
+  log_backup_count: 3
+
+# === Memory & Performance ===
+performance:
+  max_ram_mb: 3500            # Max RAM ceiling (MB) — leave room for OS
+  ram_check_interval_sec: 30  # How often to check RAM usage
+  model_unload_threshold_mb: 3000  # Unload unused models above this
+
+# === Wake Word ===
+wake_word:
+  engine: "openwakeword"
+  model_name: "hey_jarvis"    # OpenWakeWord model name
+  sensitivity: 0.5            # 0.0 to 1.0 (higher = more sensitive)
+
+# === Audio Pipeline ===
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 1024
+  format: "int16"
+  vad_threshold: 0.5          # Silero VAD threshold
+  listen_timeout_sec: 5       # Silence timeout → return to sleep
+  follow_up_timeout_sec: 3    # Multi-turn follow-up window
+  chime_on_wake: true
+  chime_on_error: true
+
+# === Speech-to-Text ===
+stt:
+  primary: "whisper"
+  fallback: "vosk"
+  whisper:
+    model_size: "small"       # tiny, base, small (avoid medium/large on 8GB)
+    language: "en"
+    beam_size: 5
+  vosk:
+    model_name: "vosk-model-small-en-us-0.15"
+    language: "en"
+
+# === Text-to-Speech ===
+tts:
+  primary: "piper"
+  fallback: "gtts"
+  piper:
+    voice: "en_US-lessac-medium"
+    speed: 1.0
+  gtts:
+    language: "en"
+    slow: false
+  cache_enabled: true
+  cache_dir: "cache/tts"
+  cache_max_mb: 500
+
+# === Response Engine ===
+llm:
+  engine: "regex"              # Regex-only, no API keys needed
+
+# === Context & Memory ===
+memory:
+  context_window_size: 10     # Number of recent messages to keep
+  chromadb_dir: "chroma_data"
+  embedding_model: "all-MiniLM-L6-v2"
+
+# === Online / Offline ===
+network:
+  check_interval_sec: 30     # How often to check connectivity
+  check_endpoint: "https://dns.google"
+  timeout_sec: 3
+  auto_switch: true           # Auto-switch between online/offline
+  force_mode: null            # null = auto, "online", or "offline"
+
+# === GUI ===
+gui:
+  framework: "electron"
+  window:
+    width: 400
+    height: 500
+    always_on_top: true
+    transparent: true
+    frameless: true
+  orb:
+    size_px: 120
+    follow_up_visible_sec: 5  # How long chat history stays visible
+  keyboard_shortcut:
+    mac: "Cmd+Shift+Space"
+    windows: "Ctrl+Space"
+  websocket:
+    host: "127.0.0.1"
+    port: 8765
+
+# === Skills ===
+skills:
+  enabled:
+    - system_control
+    - web_search
+    - calendar
+    - media_player
+    - news_weather
+    - translation
+  custom_skills_dir: "skills/custom"
+
+# === Voice Commands ===
+commands:
+  cancel: "cancel"            # Stops currently running command/action
+  bye: "bye"                  # Ends conversation, returns to sleep

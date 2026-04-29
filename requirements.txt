@@ -1,0 +1,48 @@
+# HIK — Python Dependencies
+# All free, no API keys required.
+
+# === Core ===
+pyyaml>=6.0                    # Config file parsing
+python-dotenv>=1.0             # .env file loading
+certifi>=2024.0                # macOS SSL certificate bundle
+
+# === Audio ===
+sounddevice>=0.4               # Cross-platform mic capture
+numpy>=1.24                    # Audio data manipulation
+scipy>=1.10                    # Audio resampling / WAV I/O
+
+# === Wake Word ===
+openwakeword>=0.6              # "Hey Jarvis" detection
+onnxruntime>=1.15              # Inference backend (replaces tflite on macOS ARM)
+
+# === Speech-to-Text ===
+openai-whisper>=20231117       # Whisper offline STT (primary)
+vosk>=0.3                      # Vosk lightweight STT (fallback)
+
+# === Text-to-Speech ===
+piper-tts>=1.2                 # Piper ONNX offline TTS (primary)
+gTTS>=2.5                      # Google Translate TTS (free, online)
+
+# === Response Engine ===
+# No API-based LLMs — project runs fully offline with regex engine
+
+# === Memory ===
+chromadb>=0.4                  # Vector memory store
+
+# === Network & System ===
+psutil>=5.9                    # RAM / CPU monitoring
+keyring>=24.0                  # OS keychain for secrets
+httpx>=0.25                    # HTTP client for weather/search
+
+# === Web Search ===
+ddgs>=9.0                      # DuckDuckGo (free, no API key)
+
+# === Translation ===
+argostranslate>=1.9            # Offline translation (16 languages)
+
+# === GUI Bridge ===
+websockets>=13.0               # WebSocket server for Electron GUI
+
+# === Testing ===
+pytest>=7.0                    # Unit testing
+pytest-asyncio>=0.21           # Async test support

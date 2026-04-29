@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# HIK Runtime Data
+logs/
+cache/
+chroma_data/
+models/
+data/
+
+# Secrets
+config/.env
+*.env
+!config/.env.example
+
+# Node/Electron
+gui/frontend/node_modules/
+gui/frontend/dist/
+gui/frontend/out/
+
+# Build Artifacts
+*.spec
+*.app
+*.exe
+*.dmg
+
+# OS Files
+Thumbs.db
+.DS_Store
+Desktop.ini

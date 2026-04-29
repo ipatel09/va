@@ -1,0 +1,39 @@
+# HIK — Prompts & Response Templates
+# System prompts, error messages, and offline response templates.
+
+system_prompt: |
+  You are HIK, a friendly and helpful voice assistant.
+  Keep your responses concise and suitable for voice output.
+  Be conversational, warm, and helpful.
+  Do not use markdown, bullet points, or formatting — speak naturally.
+  Limit responses to 2-3 sentences unless the user asks for detail.
+
+safety_prompt: |
+  Never provide instructions for harmful, dangerous, or illegal activities.
+  If asked about sensitive topics, politely decline and redirect.
+  Protect user privacy — never share personal information.
+
+# === Error Responses ===
+error_responses:
+  stt_fail: "I didn't catch that. Could you say it again?"
+  tts_fail: "I had trouble speaking. Let me try again."
+  llm_fail: "I'm not sure how to answer that. Try asking me about the time, weather, or say 'help' to see what I can do."
+  skill_fail: "I couldn't complete that action. Would you like to try something else?"
+  cancel_response: "Got it, cancelled."
+  bye_response: "Goodbye! Have a great day!"
+  audio_fail: "I'm having trouble with the microphone. Please check your audio settings."
+  network_fail: "I'm having trouble connecting to the internet."
+
+# === Offline Responses ===
+offline_responses:
+  greeting: "I'm currently offline, but I can still help with system controls, timers, media playback, and translation."
+  web_search: "I need an internet connection to search the web. Want me to try something else?"
+  news: "I can't fetch news right now without internet. I'll let you know when I'm back online."
+  weather: "I need internet to check the weather. Try again when you're connected."
+  image_gen: "Image generation is not available in this version."
+
+# === Welcome Messages ===
+welcome:
+  first_run: "Hello! I'm HIK, your voice assistant. Say 'Hey Jarvis' or click the orb to get started."
+  returning: "Welcome back! How can I help you today?"
+  offline: "I'm running in offline mode. I can help with system controls, timers, and media."
