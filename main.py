@@ -106,6 +106,7 @@ class HIK:
         self._tts = None
         self._pipeline = None
         self._gui_bridge = None
+        self._electron_process = None
 
     def start(self):
         """Initialize and start all components."""
@@ -239,9 +240,10 @@ class HIK:
         logger.info("Pipeline ready")
 
     def _init_gui(self):
-        """Initialize the WebSocket GUI bridge."""
+        """Initialize the WebSocket GUI bridge and launch Electron."""
         try:
             from gui.bridge import GUIBridge
+            import subprocess
 
             self._gui_bridge = GUIBridge()
 
@@ -251,6 +253,23 @@ class HIK:
 
             self._gui_bridge.start()
             logger.info("GUI bridge ready")
+
+            # Launch Electron GUI
+            gui_dir = Path(__file__).parent / "gui" / "frontend"
+            if not (gui_dir / "node_modules").exists():
+                logger.warning("Electron dependencies not installed. Run: cd gui/frontend && npm install")
+            else:
+                try:
+                    self._electron_process = subprocess.Popen(
+                        ["npm", "start"],
+                        cwd=str(gui_dir),
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                    )
+                    logger.info("Electron GUI launched")
+                except Exception as e:
+                    logger.warning(f"Failed to launch Electron: {e}")
+                    self._electron_process = None
 
         except Exception as e:
             logger.warning(f"GUI bridge failed to start: {e}")
@@ -337,18 +356,26 @@ class HIK:
         # 3. Stop GUI
         if self._gui_bridge:
             self._gui_bridge.stop()
+        
+        # 4. Terminate Electron process
+        if self._electron_process:
+            try:
+                self._electron_process.terminate()
+                self._electron_process.wait(timeout=3)
+            except Exception:
+                self._electron_process.kill()
 
-        # 4. Stop monitors
+        # 5. Stop monitors
         if self._network:
             self._network.stop()
         if self._health:
             self._health.stop()
 
-        # 5. Cleanup brain
+        # 6. Cleanup brain
         if self._dialog:
             self._dialog.cleanup()
 
-        # 6. Unload models
+        # 7. Unload models
         if self._stt:
             self._stt.unload_all()
         if self._tts:

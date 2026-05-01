@@ -8,7 +8,7 @@ certifi>=2024.0                # macOS SSL certificate bundle
 
 # === Audio ===
 sounddevice>=0.4               # Cross-platform mic capture
-numpy>=1.24                    # Audio data manipulation
+numpy>=1.24,<2.0               # Audio data manipulation (pinned for PyTorch compatibility)
 scipy>=1.10                    # Audio resampling / WAV I/O
 
 # === Wake Word ===

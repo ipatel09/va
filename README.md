@@ -80,7 +80,7 @@ cd gui/frontend && npm install && cd ../..
 # Activate virtual environment
 source .venv/bin/activate
 
-# Full mode (voice + GUI)
+# Full mode (voice + GUI) - GUI launches automatically
 python main.py
 
 # Voice-only (no GUI)
@@ -95,6 +95,8 @@ python main.py --offline
 # Debug logging
 python main.py --verbose
 ```
+
+**Note:** When running in full mode, the Electron GUI will launch automatically. You no longer need to run the frontend separately.
 
 ### Text Mode Example
 ```

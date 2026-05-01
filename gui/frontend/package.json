@@ -9,9 +9,8 @@
   },
   "dependencies": {
     "electron": "^28.0.0",
-    "ws": "^8.16.0"
+    "ws": "^8.20.0"
   },
-  "devDependencies": {},
   "author": "HIK Project",
   "license": "MIT"
 }
